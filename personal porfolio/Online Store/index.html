@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Store</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+.font-bebas{
+font-family:'Bebas Neue', sans-serif;
+}
+
+.font-roboto{
+font-family:'Roboto', sans-serif;
+}
+
+</style>
+
+</head>
+
+<body class="font-roboto">
+
+<!-- HEADER -->
+
+<header class="bg-amber-100 py-10 px-4 md:px-32">
+
+<!-- NAVBAR -->
+
+<nav class="flex justify-between items-center mb-10">
+
+<h2 class="text-3xl font-bebas">Penguin Fashion</h2>
+
+<div class="relative cursor-pointer text-lg" onclick="toggleCart()">
+
+🛒 Cart
+
+<span id="cart-count"
+class="absolute -top-2 -right-4 bg-red-500 text-white text-xs px-2 py-1 rounded-full">
+0
+</span>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<div class="flex flex-col md:flex-row justify-between items-center">
+
+<div class="space-y-4">
+
+<h1 class="text-7xl uppercase font-bebas">
+
+<span class="text-[#FABE4C]">Be the Penguins</span>
+<br>
+of Winter
+
+</h1>
+
+<p>
+Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+</p>
+
+</div>
+
+<div>
+
+<img src="images/model.png">
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- MAIN -->
+
+<main class="max-w-7xl mx-auto px-4 md:px-8">
+
+<section class="py-12">
+
+<h3 class="text-5xl font-bebas mb-10">Woman Jackets</h3>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+
+<!-- PRODUCT 1 -->
+
+<div class="space-y-3 drop-shadow-lg bg-white p-4 rounded-xl">
+
+<div class="bg-[#F1F1F1] p-5 rounded-2xl">
+
+<img src="images/jacket-1.png">
+
+</div>
+
+<h4 class="text-2xl font-bold">Yellow Coat Jacket</h4>
+
+<p>Lorem Ipsum is simply dummy text of the printing industry.</p>
+
+<div class="flex justify-between items-center">
+
+<h3 class="text-4xl font-black text-orange-400">$234</h3>
+
+<button
+onclick="addToCart('Yellow Coat Jacket',234)"
+class="py-2 px-6 bg-gradient-to-r from-[#A4BC46] to-[#85A019] rounded-xl text-white font-medium">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- PRODUCT 2 -->
+
+<div class="space-y-3 drop-shadow-lg bg-white p-4 rounded-xl">
+
+<div class="bg-[#F1F1F1] p-5 rounded-2xl">
+
+<img src="images/jacket-2.png">
+
+</div>
+
+<h4 class="text-2xl font-bold">Ladies Winter Jacket</h4>
+
+<p>Lorem Ipsum is simply dummy text of the printing industry.</p>
+
+<div class="flex justify-between items-center">
+
+<h3 class="text-4xl font-black text-orange-400">$199</h3>
+
+<button
+onclick="addToCart('Ladies Winter Jacket',199)"
+class="py-2 px-6 bg-gradient-to-r from-[#A4BC46] to-[#85A019] rounded-xl text-white font-medium">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- PRODUCT 3 -->
+
+<div class="space-y-3 drop-shadow-lg bg-white p-4 rounded-xl">
+
+<div class="bg-[#F1F1F1] p-5 rounded-2xl">
+
+<img src="images/jacket-3.png">
+
+</div>
+
+<h4 class="text-2xl font-bold">Snowboard Jacket</h4>
+
+<p>Lorem Ipsum is simply dummy text of the printing industry.</p>
+
+<div class="flex justify-between items-center">
+
+<h3 class="text-4xl font-black text-orange-400">$299</h3>
+
+<button
+onclick="addToCart('Snowboard Jacket',299)"
+class="py-2 px-6 bg-gradient-to-r from-[#A4BC46] to-[#85A019] rounded-xl text-white font-medium">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- CART SIDEBAR -->
+
+<div id="cart"
+class="fixed right-0 top-0 h-full w-80 bg-white shadow-lg p-5 transform translate-x-full transition duration-300">
+
+<div class="flex justify-between items-center mb-4">
+
+<h2 class="text-2xl font-bold">Shopping Cart</h2>
+
+<button onclick="toggleCart()" class="text-xl">✖</button>
+
+</div>
+
+<div id="cart-items"></div>
+
+<div class="mt-4 font-bold text-lg">
+
+Total: $<span id="cart-total">0</span>
+
+</div>
+
+<button
+onclick="clearCart()"
+class="mt-4 bg-red-500 text-white px-4 py-2 rounded">
+
+Clear Cart
+
+</button>
+
+<button
+onclick="toggleCart()"
+class="mt-4 bg-green-500 text-white px-4 py-2 rounded">
+
+Continue Shopping
+
+</button>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer class="text-center py-10 text-gray-500">
+
+© 2026 Penguin Fashion
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function saveCart(){
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+}
+
+function updateCart(){
+
+let cartItems = document.getElementById("cart-items");
+
+let total = 0;
+
+cartItems.innerHTML = "";
+
+cart.forEach((item,index)=>{
+
+total += item.price;
+
+cartItems.innerHTML +=
+`<div class="flex justify-between border-b py-2">
+${item.name} - $${item.price}
+<button onclick="removeItem(${index})">❌</button>
+</div>`;
+
+});
+
+document.getElementById("cart-total").innerText = total;
+
+document.getElementById("cart-count").innerText = cart.length;
+
+saveCart();
+
+}
+
+function addToCart(name,price){
+
+cart.push({name,price});
+
+updateCart();
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+updateCart();
+
+}
+
+function clearCart(){
+
+cart = [];
+
+updateCart();
+
+}
+
+function toggleCart(){
+
+let cartBox = document.getElementById("cart");
+
+if(cartBox.classList.contains("translate-x-full")){
+
+cartBox.classList.remove("translate-x-full");
+
+}else{
+
+cartBox.classList.add("translate-x-full");
+
+}
+
+}
+
+updateCart();
+
+</script>
+
+</body>
+</html>
+```
